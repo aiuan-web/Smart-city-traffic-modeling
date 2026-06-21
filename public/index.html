@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart City Traffic Modeling</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>Smart City Traffic Modeling</h1>
+        <p class="subtitle">Интеллектуальная система моделирования городского трафика</p>
+      </div>
+
+      <nav class="top-nav">
+        <a href="/" class="nav-link active">Главная</a>
+        <a href="/history" class="nav-link">История</a>
+        <a href="/analytics" class="nav-link">Аналитика</a>
+        <a href="/ai" class="nav-link">AI Помощник</a>
+        <a href="/database" class="nav-link">База данных</a>
+      </nav>
+    </header>
+
+    <main class="page-layout">
+      <section class="hero-panel">
+        <div>
+          <h2>Городская симуляция</h2>
+          <p>
+            Большой городской район с многополосными дорогами, парковками,
+            перекрёстками, мостом, автобусными полосами и интеллектуальным
+            управлением движением.
+          </p>
+        </div>
+
+        <div class="hero-actions">
+          <button id="startSimulationBtn" class="primary-btn" type="button">Запустить</button>
+          <button id="pauseSimulationBtn" class="secondary-btn" type="button">Пауза</button>
+          <button id="resetSimulationBtn" class="secondary-btn" type="button">Сброс</button>
+        </div>
+      </section>
+
+      <section class="main-grid">
+        <div class="map-card card" id="mapCard">
+          <div class="card-header">
+            <div>
+              <h3>Карта города</h3>
+              <p>Основная симуляция дорожного движения</p>
+            </div>
+
+            <div class="legend-inline">
+              <span class="legend-pill"><span class="dot road-dot"></span>Дороги</span>
+              <span class="legend-pill"><span class="dot bus-dot"></span>Автобусы</span>
+              <span class="legend-pill"><span class="dot car-dot"></span>Автомобили</span>
+              <span class="legend-pill"><span class="dot house-dot"></span>Здания</span>
+              <span class="legend-pill"><span class="dot park-dot"></span>Парковки</span>
+            </div>
+          </div>
+
+          <div class="map-toolbar">
+            <div id="fullscreenControls" class="fullscreen-controls hidden-btn">
+              <button id="fsStartBtn" class="primary-btn compact-btn" type="button">▶</button>
+              <button id="fsPauseBtn" class="secondary-btn compact-btn" type="button">⏸</button>
+              <button id="fsResetBtn" class="secondary-btn compact-btn" type="button">⟲</button>
+            </div>
+
+            <div class="toolbar-left">
+              <button id="zoomInBtn" class="secondary-btn compact-btn" type="button">+</button>
+              <button id="zoomOutBtn" class="secondary-btn compact-btn" type="button">−</button>
+              <button id="resetViewBtn" class="secondary-btn compact-btn" type="button">100%</button>
+            </div>
+
+            <div class="toolbar-right">
+              <button id="fullscreenMapBtn" class="primary-btn compact-btn" type="button">На весь экран</button>
+              <button id="fullscreenSidebarToggle" class="secondary-btn compact-btn hidden-btn" type="button">
+                Меню
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-wrapper" id="canvasWrapper">
+            <div class="canvas-stage" id="canvasStage">
+              <canvas id="cityCanvas" width="1800" height="1080"></canvas>
+              <div id="popupContainer" class="popup-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-stack" id="mainSidebar">
+          <button id="closeSidebarBtn" class="sidebar-close-btn" type="button">✕</button>
+
+          <div class="side-card vehicle-control-card">
+            <h3>Управление машинами</h3>
+            <p>Добавление и возврат машин</p>
+
+            <input
+              id="vehiclePlateInput"
+              class="vehicle-input"
+              type="text"
+              placeholder="Например: KZ 777 AA"
+            />
+
+            <div class="vehicle-control-buttons">
+              <button id="addNewVehicleBtn" class="primary-btn" type="button">Добавить новую</button>
+              <button id="restoreVehicleBtn" class="secondary-btn" type="button">Вернуть убранную</button>
+            </div>
+
+            <div id="vehicleControlMessage" class="vehicle-control-message"></div>
+
+            <div class="removed-vehicles-box">
+              <h4>Убранные машины</h4>
+              <div id="removedVehiclesList" class="removed-vehicles-list">
+                Пока нет убранных машин
+              </div>
+            </div>
+          </div>
+
+          <div class="side-card weather-card">
+            <h3>Погода</h3>
+            <p>Условия движения</p>
+
+            <div class="weather-buttons">
+              <button id="clearWeatherBtn" class="weather-btn active-weather" type="button">☀️ Ясно</button>
+              <button id="rainWeatherBtn" class="weather-btn" type="button">🌧 Дождь</button>
+            </div>
+
+            <div class="weather-info">
+              <span>AI режим</span>
+              <strong id="weatherAiMode">Обычный</strong>
+            </div>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="card-header">
+              <div>
+                <h3>Состояние системы</h3>
+                <p>Текущая сводка по симуляции</p>
+              </div>
+            </div>
+
+            <div class="stat-list">
+              <div class="stat-row">
+                <span>Статус симуляции</span>
+                <strong id="simulationStatus">Остановлена</strong>
+              </div>
+
+              <div class="stat-row">
+                <span>Машин на карте</span>
+                <strong id="vehicleCountValue">0</strong>
+              </div>
+
+              <div class="stat-row">
+                <span>Средняя скорость</span>
+                <strong id="avgSpeedValue">0 км/ч</strong>
+              </div>
+
+              <div class="stat-row">
+                <span>Остановившиеся машины</span>
+                <strong id="stoppedCountValue">0</strong>
+              </div>
+
+              <div class="stat-row">
+                <span>AI-рекомендации</span>
+                <strong id="aiHintStatus">Ожидание</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="card-header">
+              <div>
+                <h3>Режимы светофоров</h3>
+                <p>Поддерживаемые режимы управления</p>
+              </div>
+            </div>
+
+            <div class="mode-list">
+              <div class="mode-item traffic-mode-card mode-timer active" data-mode-card="timer">
+                <span class="mode-badge timer-badge">TIMER</span>
+                <p>Фиксированные интервалы переключения</p>
+              </div>
+
+              <div class="mode-item traffic-mode-card mode-ai" data-mode-card="ai">
+                <span class="mode-badge ai-badge">AI</span>
+                <p>Умный режим на основе анализа трафика</p>
+              </div>
+
+              <div class="mode-item traffic-mode-card mode-auto" data-mode-card="auto">
+                <span class="mode-badge auto-badge">AUTO</span>
+                <p>Автоматический выбор между TIMER и AI</p>
+              </div>
+
+              <div class="mode-item traffic-mode-card mode-manual" data-mode-card="manual">
+                <span class="mode-badge manual-badge">MANUAL</span>
+                <p>Ручное переключение цветов пользователем</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="card-header">
+              <div>
+                <h3>Быстрые переходы</h3>
+                <p>Основные разделы системы</p>
+              </div>
+            </div>
+
+            <div class="quick-links">
+              <a href="/analytics" class="quick-link-card">
+                <h4>Страница аналитики</h4>
+                <p>Городской трафик, перекрёстки, прогноз пробок, история</p>
+              </a>
+
+              <a href="/history" class="quick-link-card">
+                <h4>История системы</h4>
+                <p>Сохранённые пробки, действия пользователя и данные SQLite</p>
+              </a>
+
+              <a href="/database" class="quick-link-card">
+                <h4>База данных</h4>
+                <p>Просмотр таблиц SQLite: машины, светофоры, аналитика</p>
+              </a>
+
+              <a href="/ai" class="quick-link-card">
+                <h4>AI-страница</h4>
+                <p>Подсказки по светофорам, вопросы к AI и рекомендации</p>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/data/cityConfig.js"></script>
+  <script src="/js/models/Road.js"></script>
+  <script src="/js/models/Intersection.js"></script>
+  <script src="/js/models/TrafficLight.js"></script>
+  <script src="/js/models/TrafficCamera.js"></script>
+  <script src="/js/models/Car.js"></script>
+  <script src="/js/models/Route.js"></script>
+  <script src="/js/ai/NavigationAI.js"></script>
+  <script src="/js/core/Simulation.js"></script>
+  <script src="/js/render/Draw.js"></script>
+  <script src="/js/routeOverlay.js"></script>
+  <script src="/js/weather/WeatherController.js"></script>
+  <script src="/js/parking/ParkingController.js"></script>
+  <script src="/js/ai/aiTrafficController.js"></script>
+  <script src="/js/popup.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

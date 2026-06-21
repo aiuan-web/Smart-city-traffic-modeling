@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Помощник — Smart City Traffic Modeling</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>Smart City Traffic Modeling</h1>
+        <p class="subtitle">AI-помощник для управления трафиком и светофорами</p>
+      </div>
+
+      <nav class="top-nav">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/analytics" class="nav-link">Аналитика</a>
+        <a href="/ai" class="nav-link active">AI Помощник</a>
+      </nav>
+    </header>
+
+    <main class="page-layout ai-page">
+      <section class="hero-panel">
+        <div>
+          <h2>AI-диспетчер трафика</h2>
+          <p>
+            Здесь AI сможет подсказывать, как лучше переключить светофоры,
+            где образуется пробка и какие перекрёстки сейчас нуждаются в разгрузке.
+          </p>
+        </div>
+      </section>
+
+      <section class="ai-layout">
+        <div class="card ai-chat-card">
+          <div class="card-header">
+            <div>
+              <h3>Вопрос к AI</h3>
+              <p>Спроси про трафик, пробки, скорость или режимы светофоров</p>
+            </div>
+          </div>
+
+          <div class="ai-quick-actions">
+            <button class="quick-ai-btn" type="button">Где сейчас самая сильная пробка?</button>
+            <button class="quick-ai-btn" type="button">Какой светофор лучше переключить?</button>
+            <button class="quick-ai-btn" type="button">Какая средняя скорость по городу?</button>
+            <button class="quick-ai-btn" type="button">Где ожидается будущая пробка?</button>
+          </div>
+
+          <div class="ai-form">
+            <textarea
+              id="aiQuestionInput"
+              class="ai-textarea"
+              placeholder="Например: какой перекрёсток нужно разгрузить первым?"
+            ></textarea>
+
+            <div class="ai-form-actions">
+              <button id="askAiBtn" class="primary-btn" type="button">Спросить AI</button>
+            </div>
+          </div>
+
+          <div class="ai-response-block" id="aiResponseBlock">
+            <p class="placeholder-text">Ответ AI появится здесь.</p>
+          </div>
+        </div>
+
+        <aside class="ai-side-panel">
+          <div class="card sidebar-card">
+            <div class="card-header">
+              <div>
+                <h3>AI-возможности</h3>
+                <p>Что именно умеет помощник</p>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>Подсказывать, как переключить светофоры</li>
+              <li>Искать перегруженные перекрёстки</li>
+              <li>Оценивать среднюю скорость транспорта</li>
+              <li>Давать советы по режимам TIMER / AI / AUTO</li>
+              <li>Показывать зоны риска будущих пробок</li>
+            </ul>
+          </div>
+
+          <div class="card sidebar-card">
+            <div class="card-header">
+              <div>
+                <h3>Последние рекомендации</h3>
+                <p>Сводка AI-подсказок</p>
+              </div>
+            </div>
+
+            <div id="recentAiTips" class="tips-list">
+              <p class="placeholder-text">Пока рекомендаций нет.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/pages/aiPage.js"></script>
+</body>
+</html>

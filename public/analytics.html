@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Аналитика</title>
+  <link rel="stylesheet" href="/styles/style.css"/>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>Аналитика города</h1>
+        <p class="subtitle">Realtime AI мониторинг Smart City</p>
+      </div>
+
+      <nav class="top-nav">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/analytics" class="nav-link active">Аналитика</a>
+        <a href="/history" class="nav-link">История</a>
+        <a href="/database" class="nav-link">База данных</a>
+        <a href="/ai" class="nav-link">AI Помощник</a>
+      </nav>
+    </header>
+
+    <main class="page-layout">
+
+      <section class="analytics-stats-grid">
+        <div class="card metric-card">
+          <span class="metric-label">Машины</span>
+          <strong id="globalVehicles">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Средняя скорость</span>
+          <strong id="globalAvgSpeed">0 км/ч</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Пробки</span>
+          <strong id="globalCongestion">—</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Погода</span>
+          <strong id="globalWeather">—</strong>
+        </div>
+      </section>
+
+      <section class="card analytics-card ai-recommendations-card">
+        <div class="card-header">
+          <div>
+            <h3>AI-рекомендации</h3>
+            <p>Рекомендации AI в realtime</p>
+          </div>
+        </div>
+
+        <div id="aiRecommendationsList" class="ai-recommendations-list">
+          Ожидание данных...
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Realtime графики</h3>
+            <p>Live мониторинг Smart City</p>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+
+          <div class="chart-card">
+            <h4>🚘 Машины</h4>
+            <canvas id="vehiclesChart" width="500" height="220"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h4>🚦 Средняя скорость</h4>
+            <canvas id="speedChart" width="500" height="220"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h4>🔴 Пробки</h4>
+            <canvas id="congestionChart" width="500" height="220"></canvas>
+          </div>
+
+          <div class="chart-card">
+            <h4>🤖 AI вмешательства</h4>
+            <canvas id="aiChart" width="500" height="220"></canvas>
+          </div>
+
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Состояние перекрёстков</h3>
+            <p>AI анализ перекрёстков</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Машины</th>
+                <th>Средняя скорость</th>
+                <th>Очередь</th>
+                <th>Статус</th>
+                <th>AI прогноз</th>
+              </tr>
+            </thead>
+
+            <tbody id="intersectionTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Камеры трафика</h3>
+            <p>AI Traffic Cameras</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>Камера</th>
+                <th>Перекрёсток</th>
+                <th>Статус</th>
+                <th>Машины</th>
+                <th>Средняя скорость</th>
+                <th>Очередь</th>
+              </tr>
+            </thead>
+
+            <tbody id="cameraTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>SQLite история</h3>
+            <p>История backend simulation</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Машины</th>
+                <th>Стоят</th>
+                <th>Средняя скорость</th>
+                <th>Пробка</th>
+                <th>Погода</th>
+              </tr>
+            </thead>
+
+            <tbody id="sqliteAnalyticsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="/js/analytics.js"></script>
+</body>
+</html>

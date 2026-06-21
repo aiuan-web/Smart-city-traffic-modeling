@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>История системы</title>
+  <link rel="stylesheet" href="/styles/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>История системы</h1>
+        <p class="subtitle">Журнал пробок, аналитики и действий пользователя</p>
+      </div>
+
+      <nav class="top-nav">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/analytics" class="nav-link">Аналитика</a>
+        <a href="/history" class="nav-link active">История</a>
+        <a href="/ai" class="nav-link">AI Помощник</a>
+      </nav>
+    </header>
+
+    <main class="page-layout">
+      <section class="analytics-stats-grid">
+        <div class="card metric-card">
+          <span class="metric-label">Записей аналитики</span>
+          <strong id="historyAnalyticsCount">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Записей пробок</span>
+          <strong id="historyCongestionCount">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Действий пользователя</span>
+          <strong id="historyActionsCount">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Последняя погода</span>
+          <strong id="historyWeatherValue">—</strong>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>История пробок</h3>
+            <p>Последние записи по перекрёсткам</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Перекрёсток</th>
+                <th>Машины</th>
+                <th>Скорость</th>
+                <th>Очередь</th>
+                <th>Уровень</th>
+                <th>Погода</th>
+              </tr>
+            </thead>
+            <tbody id="congestionHistoryTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>История аналитики</h3>
+            <p>Средняя скорость и общая нагрузка</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Машины</th>
+                <th>Едут</th>
+                <th>Стоят</th>
+                <th>Средняя скорость</th>
+                <th>Пробка</th>
+                <th>Погода</th>
+              </tr>
+            </thead>
+            <tbody id="analyticsHistoryTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Действия пользователя</h3>
+            <p>Запуск, пауза, сброс и другие события</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Действие</th>
+                <th>Объект</th>
+                <th>ID</th>
+                <th>Описание</th>
+              </tr>
+            </thead>
+            <tbody id="actionsHistoryTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/pages/historyPage.js"></script>
+</body>
+</html>

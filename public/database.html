@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>База данных</title>
+  <link rel="stylesheet" href="/styles/style.css"/>
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <h1>База данных</h1>
+        <p class="subtitle">Просмотр таблиц SQLite</p>
+      </div>
+
+      <nav class="top-nav">
+        <a href="/" class="nav-link">Главная</a>
+        <a href="/analytics" class="nav-link">Аналитика</a>
+        <a href="/history" class="nav-link">История</a>
+        <a href="/database.html" class="nav-link active">База данных</a>
+      </nav>
+    </header>
+
+    <main class="page-layout">
+      <section class="analytics-stats-grid">
+        <div class="card metric-card">
+          <span class="metric-label">Машины</span>
+          <strong id="dbVehiclesCount">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Светофоры</span>
+          <strong id="dbTrafficLightsCount">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Аналитика</span>
+          <strong id="dbAnalyticsCount">0</strong>
+        </div>
+
+        <div class="card metric-card">
+          <span class="metric-label">Действия</span>
+          <strong id="dbActionsCount">0</strong>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Машины</h3>
+            <p>Сохранённые автомобили и маршруты</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Госномер</th>
+                <th>Тип</th>
+                <th>Маршрут</th>
+                <th>Скорость</th>
+                <th>Активна</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="dbVehiclesTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Светофоры</h3>
+            <p>Состояние светофоров на перекрёстках</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Перекрёсток</th>
+                <th>Режим</th>
+                <th>Горизонталь</th>
+                <th>Вертикаль</th>
+                <th>Обновлено</th>
+              </tr>
+            </thead>
+            <tbody id="dbTrafficLightsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Аналитика</h3>
+            <p>История средней скорости и пробок</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Машины</th>
+                <th>Едут</th>
+                <th>Стоят</th>
+                <th>Средняя скорость</th>
+                <th>Пробка</th>
+                <th>Погода</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="dbAnalyticsTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card analytics-card">
+        <div class="card-header">
+          <div>
+            <h3>Действия пользователя</h3>
+            <p>События управления системой</p>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="analytics-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Действие</th>
+                <th>Объект</th>
+                <th>ID объекта</th>
+                <th>Описание</th>
+                <th>Дата</th>
+              </tr>
+            </thead>
+            <tbody id="dbActionsTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/pages/databasePage.js"></script>
+</body>
+</html>
